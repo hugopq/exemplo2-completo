@@ -12,7 +12,7 @@ class BlogService {
   Future<void> getUsers() async {
     String address = "${BlogService._baseUrl}/users";
 
-    var url = Uri.parse(address);
+    Uri url = Uri.parse(address);
     var response = await http.get(url);
 
     List<dynamic> data = jsonDecode(response.body);
@@ -26,6 +26,7 @@ class BlogService {
         name: element["name"],
         userName: element["username"],
       );
+
       users.add(user);
     }
   }
